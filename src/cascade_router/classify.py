@@ -19,12 +19,14 @@ _CHARS_PER_TOKEN = 4
 
 _REASONING_TERMS = re.compile(
     r"\b(prove|derive|step[- ]by[- ]step|trade-?offs?|analy[sz]e|architect\w*|design|"
-    r"optimi[sz]e|compare|evaluate|reason|root cause|why does|edge cases?|complexity)\b",
+    r"optimi[sz]e|compare|evaluat\w*|reason|root cause|why does|edge cases?|complexity|"
+    r"permission model|regressions?|scal(e|ing) to)\b",
     re.IGNORECASE,
 )
 _CODE_TASK_TERMS = re.compile(
     r"\b(implement|refactor|debug|stack ?trace|traceback|unit tests?|race condition|"
-    r"concurren\w+|migrat\w+|algorithm)\b",
+    r"concurren\w+|migrat\w+|algorithm|"
+    r"write (a |an )?(\w+ )?(function|class|script|query|parser|endpoint))\b",
     re.IGNORECASE,
 )
 _CODE_MARKERS = re.compile(
@@ -99,9 +101,12 @@ def score_complexity(text: str) -> tuple[int, tuple[str, ...]]:
         reasons.append(f"medium input (~{tokens} tokens)")
 
     reasoning_hits = {m.group().lower() for m in _REASONING_TERMS.finditer(text)}
-    if len(reasoning_hits) >= 3:
-        score += 2
+    if len(reasoning_hits) >= 4:
+        score += 3
         reasons.append(f"heavy reasoning cues: {', '.join(sorted(reasoning_hits))}")
+    elif len(reasoning_hits) >= 2:
+        score += 2
+        reasons.append(f"several reasoning cues: {', '.join(sorted(reasoning_hits))}")
     elif reasoning_hits:
         score += 1
         reasons.append(f"reasoning cues: {', '.join(sorted(reasoning_hits))}")

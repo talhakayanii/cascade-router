@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from cascade_router.classify import assess, detect_pii, estimate_tokens, score_complexity
@@ -75,3 +78,25 @@ def test_caller_can_force_private() -> None:
 
 def test_estimate_tokens_never_zero() -> None:
     assert estimate_tokens("") == 1
+
+
+def _labelled_prompts() -> list[dict[str, object]]:
+    path = Path(__file__).parent.parent / "bench" / "prompts.jsonl"
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def test_benchmark_labels_are_respected() -> None:
+    """Guards the classifier against regressions on the labelled benchmark set."""
+    for row in _labelled_prompts():
+        result = assess(Request(prompt=str(row["prompt"]), private=bool(row.get("private"))))
+        label = row["label"]
+        if label == "simple":
+            assert result.complexity == 1, row["prompt"]
+        elif label == "medium":
+            assert 2 <= result.complexity <= 3, row["prompt"]
+        elif label == "hard":
+            assert result.complexity >= 4, row["prompt"]
+        elif label == "sensitive":
+            assert result.private, row["prompt"]
+        if label != "sensitive":
+            assert not result.private, row["prompt"]

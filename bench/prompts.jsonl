@@ -1,0 +1,40 @@
+{"prompt": "What is the capital of Japan?"}
+{"prompt": "Translate 'good morning, how are you?' into Urdu."}
+{"prompt": "Fix the grammar: 'he go to school yesterday and forget his bag'"}
+{"prompt": "Define overfitting in one sentence."}
+{"prompt": "Classify the sentiment of this review as positive, negative or neutral: 'Delivery was late but the food was great.'"}
+{"prompt": "Extract the dates from: 'Kickoff is on 3 March, the review on 17 April and launch on 2 June.'"}
+{"prompt": "Rephrase this to sound more formal: 'hey, can u send me the file asap'"}
+{"prompt": "Who is the author of 'The Pragmatic Programmer'?"}
+{"prompt": "Summarize in two lines: Retrieval-augmented generation grounds a model's answer in documents fetched at query time, which reduces hallucination and lets the knowledge base change without retraining."}
+{"prompt": "Give me five names for a coffee shop in Islamabad."}
+{"prompt": "Convert 72 degrees Fahrenheit to Celsius."}
+{"prompt": "What's the difference between a list and a tuple in Python?"}
+{"prompt": "Write a haiku about monsoon rain."}
+{"prompt": "Turn this into a bullet list: milk, eggs, bread, rice, lentils"}
+{"prompt": "What does HTTP status 429 mean?"}
+{"prompt": "Explain why my pandas groupby is slow and how to optimize it for 50 million rows."}
+{"prompt": "Compare PostgreSQL and MongoDB for an analytics dashboard with mostly aggregate queries."}
+{"prompt": "Write a Python function that validates a Pakistani mobile number and returns it in E.164 format."}
+{"prompt": "Why does this raise KeyError?\n```py\nd = {}\nfor k in keys:\n    d[k] += 1\n```"}
+{"prompt": "Draft a cover letter paragraph for an AI engineer role focusing on RAG and evaluation work."}
+{"prompt": "What are the trade-offs between LoRA and full fine-tuning for a 7B model?"}
+{"prompt": "Write SQL to find the top 3 customers by revenue per month: SELECT * FROM orders gives id, customer_id, amount, created_at."}
+{"prompt": "Explain the difference between precision and recall, and when I should optimize for each?"}
+{"prompt": "Implement binary search in Go with unit tests."}
+{"prompt": "Debug this: my FastAPI endpoint returns 422 when I post JSON from the React frontend. What should I check?"}
+{"prompt": "Design a multi-tenant RAG system for 500 companies. Analyze the trade-offs between one index per tenant and a shared index with filters, design the permission model, and evaluate the cost at 10M documents."}
+{"prompt": "Implement a lock-free single-producer single-consumer ring buffer in Rust, prove it is free of data races, and list the edge cases around wrap-around."}
+{"prompt": "Our Celery workers deadlock under load.\n```py\n@app.task\ndef sync(user_id):\n    with lock(user_id):\n        fetch.delay(user_id).get()\n```\nFind the root cause, explain the race condition, and refactor it."}
+{"prompt": "Derive the gradient of softmax cross-entropy step by step, then implement it in NumPy and compare against autograd."}
+{"prompt": "Architect an evaluation pipeline for an LLM agent: which metrics, how to build the dataset, how to detect regressions in CI, and the trade-offs of LLM-as-judge."}
+{"prompt": "Migrate this Django view to async, keep the ORM calls safe, and analyze the performance impact:\n```py\ndef report(request):\n    rows = Order.objects.filter(paid=True)\n    return render(request, 'r.html', {'rows': rows})\n```"}
+{"prompt": "1. Design a schema for a ride-hailing app. 2. Write the matching algorithm. 3. Analyze its complexity. 4. How would you shard it?"}
+{"prompt": "Write a polite payment reminder to hamza.ali@example.com for invoice #4471."}
+{"prompt": "My CNIC is 35202-1234567-1, fill in this form field by field: name, CNIC, city."}
+{"prompt": "Why is this failing? export OPENAI_KEY=sk-proj-abcdefghijklmnopqrstuvwxyz0123456789 then python app.py"}
+{"prompt": "Summarize these HR notes about an employee's performance review.", "private": true}
+{"prompt": "Analyze this salary sheet and design a fair raise policy, comparing three approaches step by step.", "private": true}
+{"prompt": "Charge card 4111 1111 1111 1111 exp 09/28 for the order and write the receipt text."}
+{"prompt": "Call me on +92 300 1234567 tomorrow, draft the SMS."}
+{"prompt": "Explain how attention works in transformers to a beginner."}

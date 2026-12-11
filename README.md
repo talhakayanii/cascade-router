@@ -91,13 +91,13 @@ The per-attempt trace goes to stderr, so the answer on stdout stays pipeable. Fo
 ```python
 from cascade_router import Request, Router, load_config
 
-router = Router(load_config())                # or load_config("my-tiers.yaml")
+router = Router(load_config())  # or load_config("my-tiers.yaml")
 
 result = router.route(Request(prompt="Classify this review: 'Late, but tasty.'"))
-print(result.text)            # the verified answer
-print(result.tier)            # which tier produced it
-print(result.escalations)     # how many tiers failed first
-print(result.cost_usd)        # total across all attempts
+print(result.text)  # the verified answer
+print(result.tier)  # which tier produced it
+print(result.escalations)  # how many tiers failed first
+print(result.cost_usd)  # total across all attempts
 for attempt in result.attempts:
     print(attempt.tier, attempt.latency_ms, attempt.failures, attempt.error)
 ```
@@ -107,10 +107,13 @@ Plug in your own checks by implementing the `Verifier` protocol: a `name` and a 
 ```python
 from cascade_router.verify import default_verifiers
 
+
 class MaxWords:
     name = "max_words"
+
     def check(self, request, completion):
         return "too long" if len(completion.text.split()) > 150 else None
+
 
 router = Router(load_config(), verifiers=(*default_verifiers(), MaxWords()))
 ```

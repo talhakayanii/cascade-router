@@ -30,6 +30,9 @@ dependencies = [
     "pyyaml>=6.0",
 ]
 
+[project.scripts]
+cascade-router = "cascade_router.cli:main"
+
 [dependency-groups]
 dev = [
     "pytest>=8.0",
